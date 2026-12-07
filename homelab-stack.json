@@ -1,32 +1,38 @@
 {
-  "version": 13,
-  "apps_pinned": true,
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.0",
   "name": "calibre-web",
   "nixpkgs": "nixos-unstable",
-  "icon": "calibre-web",
-  "routes": [
-    { "host": "calibre", "port": 8083 },
-    { "host": "books", "port": 8084 }
+  "apps_pinned": true,
+  "services": [
+    { "unit": "podman-calibre-web.service", "icon": "calibre-web" },
+    { "unit": "podman-calibre-web-downloader.service", "icon": "calibre-web-automated-book-downloader" }
   ],
-  "containers": true,
-  "egress": [{ "to": "host", "port": 25 }],
+  "grants": {
+    "routes": [
+      { "host": "calibre", "port": 8083 },
+      { "host": "books", "port": 8084 }
+    ],
+    "egress": [{ "to": "host", "port": 25 }],
+    "containers": true
+  },
   "variables": [
     {
       "name": "BOOKS_DIR",
       "kind": "path",
-      "description": "The Calibre library. Its owner and group become the stack's books user and media group, which the apps write as.",
       "required": true,
       "mount": "/pool/media/books",
       "owner": "books",
-      "group": "media"
+      "group": "media",
+      "description": "The Calibre library. Its owner and group become the stack's books user and media group, which the apps write as."
     },
     {
       "name": "BOOKS_INGEST_DIR",
       "kind": "path",
-      "description": "The ingest folder: books dropped here, or fetched by the downloader, are added to the library.",
       "required": true,
       "mount": "/pool/media/books-ingest",
-      "group": "media"
+      "group": "media",
+      "description": "The ingest folder: books dropped here, or fetched by the downloader, are added to the library."
     }
   ],
   "backup": {
@@ -43,12 +49,5 @@
         ]
       }
     ]
-  },
-  "health": {
-    "units": ["podman-calibre-web.service", "podman-calibre-web-downloader.service"]
-  },
-  "services": [
-    { "unit": "podman-calibre-web.service", "icon": "calibre-web" },
-    { "unit": "podman-calibre-web-downloader.service", "icon": "calibre-web-automated-book-downloader" }
-  ]
+  }
 }
