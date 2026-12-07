@@ -1,5 +1,6 @@
 {
-  "version": 9,
+  "version": 13,
+  "apps_pinned": true,
   "name": "calibre-web",
   "nixpkgs": "nixos-unstable",
   "icon": "calibre-web",
