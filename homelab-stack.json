@@ -1,12 +1,25 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "calibre-web",
+  "description": "Calibre-Web-Automated ebook library and its book downloader.",
   "nixpkgs": "nixos-unstable",
   "apps_pinned": true,
   "services": [
-    { "unit": "podman-calibre-web.service", "icon": "calibre-web" },
-    { "unit": "podman-calibre-web-downloader.service", "icon": "calibre-web-automated-book-downloader" }
+    {
+      "unit": "podman-calibre-web.service",
+      "label": "Calibre-Web-Automated",
+      "description": "Ebook library and reader with automated ingest and conversion.",
+      "upstream": "https://github.com/crocodilestick/Calibre-Web-Automated",
+      "icon": "calibre-web"
+    },
+    {
+      "unit": "podman-calibre-web-downloader.service",
+      "label": "Calibre-Web Book Downloader",
+      "description": "Web interface for searching and downloading books into Calibre-Web-Automated.",
+      "upstream": "https://github.com/calibrain/calibre-web-automated-book-downloader",
+      "icon": "calibre-web-automated-book-downloader"
+    }
   ],
   "grants": {
     "routes": [
