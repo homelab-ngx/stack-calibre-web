@@ -30,6 +30,13 @@ mail relay on the host yet, so Send-to-Kindle does not work on it today.
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Calibre-Web-Automated ebook library and its book downloader.
+
+## Services
+
+- [Calibre-Web-Automated](https://github.com/crocodilestick/Calibre-Web-Automated) (`podman-calibre-web.service`): Ebook library and reader with automated ingest and conversion.
+- [Calibre-Web Book Downloader](https://github.com/calibrain/calibre-web-automated-book-downloader) (`podman-calibre-web-downloader.service`): Web interface for searching and downloading books into Calibre-Web-Automated.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -66,7 +73,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `podman-calibre-web.service` is active.
 - `podman-calibre-web-downloader.service` is active.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
