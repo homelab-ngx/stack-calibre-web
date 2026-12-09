@@ -31,8 +31,7 @@ in
 
   virtualisation.oci-containers.containers = {
     calibre-web = {
-      # 3.x, e8a527a2-ls87
-      image = "docker.io/crocodilestick/calibre-web-automated@sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679";
+      image = "docker.io/crocodilestick/calibre-web-automated:v4.0.8@sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679";
       ports = [ "8083:8083" ];
       environment = {
         PUID = uid;
@@ -47,8 +46,7 @@ in
     };
 
     calibre-web-downloader = {
-      # 1.7.0
-      image = "ghcr.io/calibrain/calibre-web-automated-book-downloader@sha256:6544e02595271b0267b9acda58fa7f3db6f14942bece51b7aadfe4000cf34f1c";
+      image = "ghcr.io/calibrain/calibre-web-automated-book-downloader:1.7.0@sha256:6544e02595271b0267b9acda58fa7f3db6f14942bece51b7aadfe4000cf34f1c";
       ports = [ "8084:8084" ];
       environment = {
         TZ = tz;
